@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper given under preferred-citation."
+title: "neural-gravity-grace: Deep learning-based signal separation and de-noising of GRACE/GRACE-FO temporal gravity data"
+type: software
+authors:
+  - family-names: Heller-Kaikov
+    given-names: Betty
+    affiliation: "Institute of Geodesy and Photogrammetry, ETH Zurich"
+license: MIT
+version: "1.0.0"
+repository-code: "https://github.com/Betty-Heller/neural-gravity-grace"
+keywords:
+  - GRACE
+  - signal separation
+  - denoising
+  - deep learning
+  - satellite gravimetry
+preferred-citation:
+  type: article
+  title: "De-noising and Signal Separation in GRACE-type Temporal Gravity Data Using Deep Learning"
+  status: in-preparation
+  authors:
+    - family-names: Heller-Kaikov
+      given-names: Betty
+    - family-names: Schlaak
+      given-names: Marius
+    - family-names: Pail
+      given-names: Roland
+    - family-names: Soja
+      given-names: Benedikt
+references:
+  - type: software
+    title: "neural-gravity: Framework for signal separation in spatio-temporal gravity data"
+    authors:
+      - family-names: Heller-Kaikov
+        given-names: Betty
+    url: "https://github.com/Betty-Heller/neural-gravity"
+  - type: article
+    title: "Neural network-based framework for signal separation in spatio-temporal gravity data"
+    authors:
+      - family-names: Heller-Kaikov
+        given-names: Betty
+      - family-names: Pail
+        given-names: Roland
+      - family-names: Werner
+        given-names: Martin
+    journal: "Computers & Geosciences"
+    volume: 207
+    start: "106057"
+    year: 2026
+    doi: "10.1016/j.cageo.2025.106057"

@@ -1,0 +1,50 @@
+# Python dependencies for neural-gravity-grace
+#
+# Tested with Python 3.13 on Linux (x86_64) with an NVIDIA GeForce RTX 5070 Ti
+# (Blackwell architecture, compute capability 12.0) and NVIDIA driver 595.91.
+#
+# Installation:
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   pip install --upgrade pip
+#   pip install -r requirements.txt
+#
+# GPU notes:
+# - tensorflow[and-cuda] installs the CUDA 12 / cuDNN 9 runtime libraries via pip,
+#   so no system-wide CUDA toolkit is needed (only a recent NVIDIA driver).
+# - TensorFlow 2.21.0 has no pre-compiled kernels for compute capability 12.0
+#   (RTX 50xx series). The kernels are JIT-compiled from PTX on first use, so the
+#   very first run may take noticeably longer; later runs use the CUDA cache.
+# - nvidia-cuda-nvcc-cu12 >= 12.8 is required so that XLA's ptxas supports
+#   compute capability 12.0.
+# - Known packaging issue of TensorFlow 2.21.0: the pip-installed cuSOLVER library
+#   is not found automatically, and the GPU is then silently not used. Fix it once
+#   after installation by adding the following line to the end of .venv/bin/activate
+#   (then deactivate and re-activate the environment):
+#
+#     export LD_LIBRARY_PATH="$VIRTUAL_ENV/lib/python3.13/site-packages/nvidia/cusolver/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+#
+#   Check that the GPU is detected:
+#     python -c "import tensorflow as tf; print(tf.config.list_physical_devices('GPU'))"
+#
+# - CPU-only machines: replace "tensorflow[and-cuda]" by "tensorflow" and remove
+#   the nvidia-cuda-nvcc-cu12 line.
+
+# deep learning
+tensorflow[and-cuda]==2.21.0
+nvidia-cuda-nvcc-cu12>=12.8,<13.0
+keras==3.12.0
+
+# numerics and data handling
+numpy==2.3.4
+scipy==1.16.2
+pandas==2.3.3
+h5py==3.14.0
+nexusformat==2.0.0
+
+# spherical harmonics
+pyshtools==4.13.1
+
+# plotting
+matplotlib==3.10.7
+Cartopy==0.25.0
